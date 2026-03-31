@@ -23,6 +23,12 @@ class AuthService(
     data class TokenPair(val accessToken: String, val refreshToken: String)
 
     fun register(email: String, password: String): User {
+        val userExists = userRepository.findByEmail(email) != null
+
+        if (userExists) {
+            throw IllegalArgumentException("User already exists")
+        }
+
         return userRepository.save(
             User(
                 email = email,
